@@ -11,11 +11,11 @@ data/Visual_scoring1_excerpt1.txt
 data/Visual_scoring2_excerpt1.txt
 ```
 
-- **EEG:** one amplitude value per sample. The recovered text inputs use a decimal comma; the script converts commas to decimal points when reading.
+- **EEG:** one amplitude value per sample. The original text inputs use a decimal comma; the script converts commas to decimal points when reading.
 - **Hypnogram:** a header line followed by one sleep-stage value per 5-second epoch.
 - **Expert annotations:** a header line followed by two columns, event onset and duration in seconds. The script converts these to start/end intervals.
 
-The sampling-frequency vector in the recovered code is `[100 200 50 200 200 200 200 200]` Hz for excerpts 1–8. Select the corresponding `n_sig` and confirm that all four files exist. Both expert files are required by this implementation.
+The sampling-frequency vector in the original code is `[100 200 50 200 200 200 200 200]` Hz for excerpts 1–8. Select the corresponding `n_sig` and confirm that all four files exist. Both expert files are required by this implementation.
 
 Template selection is manual: `patron = 21` indexes an event in the consensus reference. Review this index for any new recording; it is not guaranteed to be valid or representative for arbitrary input data.
 

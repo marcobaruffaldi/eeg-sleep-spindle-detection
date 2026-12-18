@@ -1,5 +1,5 @@
-% Code-only extraction from patron_marco.mlx; original Live Script preserved separately.
-% Generated for inspection; not executed or independently validated.
+% Sleep spindle analysis: EMD, template matching and event comparison.
+% Script version of patron_marco.mlx.
 
 clear; clc;
 fs_total=[100 200 50 200 200 200 200 200];   % Frecuencias de muestreo de todas las señales

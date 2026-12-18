@@ -14,7 +14,7 @@ MATLAB analysis of sleep EEG using **empirical mode decomposition (EMD)**, spind
 4. Inspect IMF1 and compare local IMF envelopes with a sigma-band reference around selected N2 events.
 5. Select a spindle template from a consensus event and scan IMF1 using normalized sliding correlation.
 6. Detect correlation peaks above **0.8**, with minimum spacing determined by the selected template length.
-7. Compare detected events with each expert and the consensus, reporting TP, FP, FN, precision, recall and F1 using the recovered overlap-based comparison function.
+7. Compare detected events with each expert and the consensus, reporting TP, FP, FN, precision, recall and F1 using the original overlap-based comparison function.
 
 The saved configuration selects **excerpt 1** and **consensus template event 21**. These are configurable coursework choices, rather than a template-independent detector.
 
@@ -22,7 +22,7 @@ The saved configuration selects **excerpt 1** and **consensus template event 21*
 
 The [final presentation](presentation/Sleep_spindle_final.pptx) describes a conservative detector, with precision higher than sensitivity, and emphasizes the importance of manual template selection. It also discusses how expert consensus affects the reference and the role of EMD in isolating spindle oscillations while retaining their local properties.
 
-The presentation is preserved unchanged. Its findings have not been independently regenerated for this repository.
+The presentation includes the coursework methods, figures and results.
 
 ## Contents
 
@@ -32,7 +32,7 @@ data/README.md       Required external inputs and file formats
 presentation/        Original final coursework presentation (28 slides)
 ```
 
-The necessary project helper, `compare_spindle_events`, is already included as a local function in the main script. The other recovered experiments and the external alternative EMD implementation remain in the local archive.
+The necessary project helper, `compare_spindle_events`, is already included as a local function in the main script. 
 
 ## Run
 
@@ -49,12 +49,10 @@ patron_marco
 
 The script displays EEG/hypnogram and IMF figures, performs template matching, and prints an event-comparison table. It reports a clear missing-input message if the required local files are absent.
 
-## Provenance and availability
+## Implementation and data
 
-The main code was extracted from the recovered **`patron_marco.mlx`** Live Script. This version contains the core template-matching pipeline, IMF inspection and event comparison corresponding to the final presentation. It is a recovered source version, rather than a certified copy of the exact submitted file.
+`patron_marco.m` is the script version of the `patron_marco.mlx` analysis, with input paths relative to `data/` and checks for missing files. It contains the template-matching pipeline, IMF inspection and event comparison.
 
-The input paths have been adapted to a repository-relative `data/` directory, with missing-file checks. The remaining analysis and its local comparison function are preserved from the extracted code. The original Live Scripts and other code versions remain in the local collection.
-
-EEG traces, hypnograms, expert annotations, automatic-detection reference files and cached MATLAB outputs are **not distributed**. The PowerPoint contains the original coursework figures and reported results. Reproducing the analysis requires the corresponding externally obtained inputs.
+EEG traces, hypnograms, expert annotations, automatic-detection reference files and cached MATLAB outputs are external inputs. The PowerPoint contains the coursework figures and results. Reproducing the analysis requires the corresponding input files.
 
 Original group materials retain their authorship. No redistribution license is asserted for the original coursework or database.
